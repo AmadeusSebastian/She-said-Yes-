@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She said Yes!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Overlay semi-transparan untuk memastikan teks tetap terbaca -->
+    <div class="bg-overlay"></div>
+
+    <!-- Halaman Pertanyaan -->
+    <div class="container" id="question-container">
+        <!-- 1. Gambar/GIF Kucing -->
+        <img src="images/cat-ask.gif" alt="Pleading Cat" id="cat-img" class="cat-img">
+
+        <!-- 2. Teks Pertanyaan -->
+        <h1 class="title">Will you go on a date with me? 🥺</h1>
+
+        <!-- 3. Container Tombol -->
+        <div class="buttons">
+            <button id="btn-yes" class="btn btn-yes">Yes!</button>
+            <button id="btn-no" class="btn btn-no">No</button>
+        </div>
+    </div>
+
+    <!-- Halaman Sukses (Disembunyikan pada awalnya) -->
+    <div class="container hidden" id="success-container">
+        <!-- GIF Kucing Bahagia -->
+        <img src="images/cat-dance.gif" alt="Dancing Cat" class="cat-img responsive-cat">
+        <h1 class="title">Yaaay! Can't wait! ❤️</h1>
+
+        <div class="details-card">
+            <h2>Date Details</h2>
+            <div class="detail-item">
+                <span class="icon">📍</span>
+                <span id="detail-tempat"></span>
+            </div>
+
+            <div class="detail-item">
+                <span class="icon">📅</span>
+                <span id="detail-tanggal-tampil"></span>
+            </div>
+
+            <!-- Tambahan 1: Countdown Timer -->
+            <div class="countdown-container">
+                <p class="countdown-label">Menghitung mundur:</p>
+                <div class="countdown" id="countdown">
+                    <div class="time-box"><span id="cd-days">00</span><small>Hari</small></div>
+                    <div class="time-box"><span id="cd-hours">00</span><small>Jam</small></div>
+                    <div class="time-box"><span id="cd-minutes">00</span><small>Menit</small></div>
+                    <div class="time-box"><span id="cd-seconds">00</span><small>Detik</small></div>
+                </div>
+            </div>
+
+            <!-- Pesan Khusus -->
+            <p id="detail-pesan" class="special-message"></p>
+
+            <!-- Tombol Interaktif -->
+            <div class="action-buttons">
+                <!-- Tombol Maps (Thumbnail Style) -->
+                <a href="https://maps.app.goo.gl/Wr2mKvUAPQfFeEkt5" target="_blank" id="btn-maps"
+                    class="btn-action maps-style">
+                    <div class="maps-overlay"></div>
+                    <span class="maps-text">📍 Buka di Maps</span>
+                </a>
+
+                <!-- Tombol WhatsApp (Pill Style) -->
+                <a href="" target="_blank" id="btn-wa" class="btn-action wa-style">
+                    <!--Input Number Here--> 💬 Chat yuk
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,329 @@
+/* Mobile-First Approach */
+:root {
+    --primary-pink: #ff4757;
+    --light-pink: #ffeaee;
+    --dark-pink: #ff6b81;
+    --text-color: #2f3542;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* Mencegah scroll bar horisontal / vertikal di body */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem; /* Mencegah kartu menyentuh ujung layar di HP */
+
+    /* Moving Background */
+    background-image: url('images/motion-bg.png');
+    background-size: 200% auto;
+    background-position: center;
+    animation: panBackground 30s linear infinite alternate;
+}
+
+@keyframes panBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 234, 238, 0.85); /* Overlay warna pink transparan */
+    z-index: -1;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 2rem rgba(255, 71, 87, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Tambahan agar scrollable di dalam jika konten sangat panjang di HP pendek */
+    max-height: 95vh;
+    overflow-y: auto; 
+    position: relative; /* Ditambahkan agar tombol absolute berpatokan pada card ini */
+}
+
+/* Sembunyikan scrollbar UI tapi tetap bisa di-scroll secara fungsional */
+.container::-webkit-scrollbar {
+    display: none;
+}
+.container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.cat-img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.responsive-cat {
+    max-width: 150px; /* Lebar maksimal responsif untuk cat happy */
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-pink);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 3rem;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-yes {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    box-shadow: 0 0.25rem 1rem rgba(255, 71, 87, 0.4);
+    z-index: 10;
+}
+
+.btn-yes:hover {
+    background-color: var(--dark-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 0.4rem 1.2rem rgba(255, 71, 87, 0.6);
+}
+
+.btn-no {
+    background-color: var(--white);
+    color: var(--primary-pink);
+    border: 2px solid var(--primary-pink);
+    z-index: 5;
+    transition: left 0.3s ease-out, top 0.3s ease-out;
+}
+
+/* Success Screen & Details */
+.details-card {
+    background: var(--light-pink);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+    text-align: left;
+    border: 1px dashed var(--dark-pink);
+    width: 100%;
+}
+
+.details-card h2 {
+    color: var(--primary-pink);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.detail-item .icon {
+    font-size: 1.25rem;
+}
+
+/* Countdown Styles */
+.countdown-container {
+    text-align: center;
+    margin-bottom: 1.25rem;
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+.countdown-label {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Flex wrap untuk layar sempit */
+    gap: 0.5rem;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--light-pink);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    flex: 1 1 45px;
+    min-width: 45px;
+}
+
+.time-box span {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-pink);
+}
+
+.time-box small {
+    font-size: 0.65rem;
+    color: var(--text-color);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+}
+
+.special-message {
+    margin: 1rem 0;
+    font-style: italic;
+    text-align: center;
+    color: var(--primary-pink);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Action Buttons Mobile First */
+.action-buttons {
+    display: flex;
+    flex-direction: column; /* Ditumpuk di versi mobile */
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    position: relative;
+    padding: 0.875rem 1rem;
+    width: 100%;
+    border-radius: 50px;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+}
+
+.maps-style {
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem; /* Bentuk thumbnail */
+    min-height: 4.5rem;
+    color: var(--white);
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.maps-overlay {
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Gelap transparan */
+    z-index: 1;
+}
+
+.maps-text {
+    position: relative;
+    z-index: 2;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.wa-style {
+    background-color: #25D366; /* Hijau WhatsApp */
+    color: var(--white);
+    box-shadow: 0 0.25rem 1rem rgba(37, 211, 102, 0.4);
+    font-size: 1rem;
+}
+
+.wa-style:hover {
+    box-shadow: 0 0.4rem 1.2rem rgba(37, 211, 102, 0.6);
+}
+
+/* Desktop & Tablet Breakpoint */
+@media (min-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        font-size: 1.1rem;
+        padding: 0.75rem 2.25rem;
+    }
+
+    .action-buttons {
+        flex-direction: row; /* Sejajar di layar lebih lebar */
+        align-items: stretch;
+    }
+
+    .maps-style {
+        flex: 1;
+        min-height: auto;
+    }
+
+    .wa-style {
+        flex: 1;
+    }
+}
